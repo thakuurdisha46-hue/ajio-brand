@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Grand Hotel</title>
+  <style>
+    :root {
+      --bg: #f5f3f0;
+      --card: #ffffff;
+      --accent: #2c3e50;
+      --accent-soft: #4a6a7f;
+      --highlight: #c49c6f;
+      --text: #2a2a2a;
+      --muted: #707070;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3f0 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: url('https://images.unsplash.com/photo-1501117716987-c8f2d20d2ee8?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: white;
+      text-shadow: 0 16px 35px rgba(0,0,0,0.35);
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+    }
+
+    .hero {
+      position: relative;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 24px;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 5vw, 4.5rem);
+      letter-spacing: -0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      color: #f0e9e2;
+    }
+
+    .hero .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      background: var(--highlight);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.25);
+    }
+
+    main {
+      padding: 4rem 1.25rem 2rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-heading h2 {
+      font-size: 2.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .columns-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(34, 43, 51, 0.08);
+      overflow: hidden;
+      border: 1px solid rgba(45, 58, 76, 0.06);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 1.6rem;
+    }
+
+    .card-body h3 {
+      margin-bottom: 0.9rem;
+      font-size: 1.25rem;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card-body .price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .amenities {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 2rem;
+    }
+
+    .amenity {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background: rgba(196,156,111,0.08);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+    }
+
+    .amenity strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .booking-summary {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(45,58,76,0.08);
+      box-shadow: 0 18px 40px rgba(34,43,51,0.06);
+    }
+
+    .booking-summary h3 {
+      margin-bottom: 1rem;
+      font-size: 1.45rem;
+    }
+
+    .booking-summary ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .booking-summary li {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .booking-form {
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(45,58,76,0.08);
+      box-shadow: 0 18px 40px rgba(34,43,51,0.06);
+    }
+
+    .booking-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .booking-form input,
+    .booking-form select {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(45,58,76,0.12);
+      background: #faf8f6;
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .booking-form button {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .booking-form button:hover {
+      background: #1f2d3e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .columns-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .booking {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        min-height: 62vh;
+      }
+      .columns-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <p>Elegant. Classic. Timeless.</p>
+      <h1>The Grand Hotel</h1>
+      <p>Experience luxury in the heart of the city with breathtaking suites, world-class dining, and bespoke concierge service.</p>
+      <a class="button" href="#booking">Book Your Stay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-heading">
+      <h2>Signature Suites</h2>
+      <p>Choose from our curated collection of rooms designed for comfort, privacy, and unforgettable city views.</p>
+    </section>
+
+    <div class="grid columns-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Grand Deluxe Suite" />
+        <div class="card-body">
+          <h3>Grand Deluxe Suite</h3>
+          <p>Spacious suite with a king bed, marble bath, private balcony, and skyline panorama.</p>
+          <div class="price">
+            <span>$320/night</span>
+            <span>Free breakfast</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?auto=format&fit=crop&w=900&q=80" alt="Presidential Suite" />
+        <div class="card-body">
+          <h3>Presidential Suite</h3>
+          <p>Luxurious two-bedroom suite with lounge, dining area, butler service, and exclusive amenities.</p>
+          <div class="price">
+            <span>$590/night</span>
+            <span>Complimentary spa access</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80" alt="Classic Room" />
+        <div class="card-body">
+          <h3>Classic Room</h3>
+          <p>Cozy room with elegant decor, premium bedding, and fast Wi-Fi for business and leisure travelers.</p>
+          <div class="price">
+            <span>$210/night</span>
+            <span>City view</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="section-heading" style="margin-top: 3rem;">
+      <h2>Hotel Amenities</h2>
+      <p>Every stay includes thoughtful touches, exclusive services, and access to world-class facilities.</p>
+    </section>
+
+    <div class="amenities">
+      <div class="amenity">
+        <div>
+          <strong>Rooftop Pool</strong>
+          Relax with a skyline view and poolside refreshments.
+        </div>
+      </div>
+      <div class="amenity">
+        <div>
+          <strong>Gourmet Dining</strong>
+          Reserve our signature restaurant or private chef experiences.
+        </div>
+      </div>
+      <div class="amenity">
+        <div>
+          <strong>Spa & Wellness</strong>
+          Rejuvenate with massages, sauna access, and personalized treatments.
+        </div>
+      </div>
+      <div class="amenity">
+        <div>
+          <strong>Concierge</strong>
+          Local excursions, theatre tickets, and transportation arranged on demand.
+        </div>
+      </div>
+    </div>
+
+    <section id="booking" class="section-heading" style="margin-top: 3rem;">
+      <h2>Reserve Your Stay</h2>
+      <p>Secure your room quickly with our easy booking form and start planning your luxury escape.</p>
+    </section>
+
+    <div class="booking">
+      <div class="booking-summary">
+        <h3>Why book with us?</h3>
+        <ul>
+          <li><span>24/7 concierge</span><span>Yes</span></li>
+          <li><span>Free Wi-Fi</span><span>Yes</span></li>
+          <li><span>Late checkout</span><span>Available</span></li>
+          <li><span>On-site dining</span><span>Yes</span></li>
+        </ul>
+      </div>
+
+      <form class="booking-form">
+        <label for="checkin">Check-in</label>
+        <input type="date" id="checkin" name="checkin" required />
+
+        <label for="checkout">Check-out</label>
+        <input type="date" id="checkout" name="checkout" required />
+
+        <label for="room">Room type</label>
+        <select id="room" name="room" required>
+          <option value="classic">Classic Room</option>
+          <option value="deluxe">Grand Deluxe Suite</option>
+          <option value="presidential">Presidential Suite</option>
+        </select>
+
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests" required>
+          <option value="1">1 guest</option>
+          <option value="2">2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+        </select>
+
+        <button type="submit">Check Availability</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 The Grand Hotel. All rights reserved.</p>
+  </footer>
+</body>
+</html>
