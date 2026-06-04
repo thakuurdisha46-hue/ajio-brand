@@ -94,6 +94,27 @@
       cursor: pointer;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .auth-button {
+      border: 1px solid rgba(255,255,255,0.7);
+      background: transparent;
+      color: var(--white);
+      border-radius: 25px;
+      padding: 0.45rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .auth-button:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+
     /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -406,10 +427,13 @@
     <div class="search-bar">
       <input type="text" placeholder="Search for products..." />
     </div>
-    <div class="icons">
-      <span>❤️</span>
-      <span>🛒</span>
-      <span>👤</span>
+    <div class="nav-actions">
+      <div class="icons">
+        <span>❤️</span>
+        <span>🛒</span>
+        <span>👤</span>
+      </div>
+      <button class="auth-button" id="authButton" type="button">Logout</button>
     </div>
   </nav>
 
@@ -603,5 +627,21 @@
       <p>&copy; 2026 AJIO. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    const authKey = 'ajioLoggedIn';
+    const isAuthenticated = localStorage.getItem(authKey) === 'true';
+
+    if (!isAuthenticated) {
+      window.location.href = 'login.html';
+    }
+
+    const authButton = document.getElementById('authButton');
+    if (authButton) {
+      authButton.addEventListener('click', () => {
+        localStorage.removeItem(authKey);
+        window.location.href = 'login.html';
+      });
+    }
+  </script>
 </body>
 </html>
